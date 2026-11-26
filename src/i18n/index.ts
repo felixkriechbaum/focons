@@ -15,7 +15,8 @@ const dictionaries: Record<Locale, Messages> = { en, de, es }
 
 function detect(): Locale {
   if (typeof navigator === 'undefined') return 'en'
-  for (const lang of navigator.languages ?? [navigator.language]) {
+  const langs = [...(navigator.languages ?? []), navigator.language].filter((l): l is string => typeof l === 'string')
+  for (const lang of langs) {
     const short = lang.slice(0, 2).toLowerCase()
     if (short === 'de' || short === 'es' || short === 'en') return short
   }

@@ -2,6 +2,8 @@
 
 **Create custom folder icons for Linux, Windows and macOS – right in your browser.**
 
+The name is a blend of **fo**lder and i**cons** – which is exactly what the app does: it puts icons on folders.
+
 Pick a folder template, "stamp" an icon onto it, export. Works with GNOME Files (Nautilus), Nemo, Caja, KDE Dolphin, Windows Explorer and macOS Finder. Everything runs locally in your browser – nothing is uploaded.
 
 👉 **Live:** https://felixkriechbaum.github.io/focons/
