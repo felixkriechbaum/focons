@@ -1,84 +1,86 @@
 # focons
 
-**Eigene Ordner-Icons für Linux, Windows und macOS – direkt im Browser.**
+**Create custom folder icons for Linux, Windows and macOS – right in your browser.**
 
-Ordner-Vorlage wählen, ein Icon „hineinstempeln“, exportieren. Funktioniert mit GNOME Files (Nautilus), Nemo, Caja, KDE Dolphin, Windows Explorer und macOS Finder. Alles läuft lokal im Browser – es wird nichts hochgeladen.
+Pick a folder template, "stamp" an icon onto it, export. Works with GNOME Files (Nautilus), Nemo, Caja, KDE Dolphin, Windows Explorer and macOS Finder. Everything runs locally in your browser – nothing is uploaded.
 
 👉 **Live:** https://felixkriechbaum.github.io/focons/
 
-![Schritt 2: Icon wählen und anpassen](docs/screenshots/2-icon.png)
+> The app UI is currently in German.
+
+![Step 2: choose and customize an icon](docs/screenshots/2-icon.png)
 
 ## Features
 
-- **5 Ordner-Vorlagen** im Stil von Adwaita (GNOME), Breeze (KDE), macOS, Windows 11 und Minimal – frei einfärbbar
-- **Eigene Vorlagen** hochladen (SVG, PNG, JPEG, WebP) und den Icon-Bereich per Maus festlegen
-- **200 Icons**: 100 × Font Awesome Free, 100 × Lucide, mit Suche (deutsch/englisch)
-- **Eigene Icons** hochladen: SVG, PNG, JPEG, ICO
-- **Effekte**: gestempelt (wie GNOME), erhaben, flach oder Originalfarben; Farbe automatisch aus dem Ordner abgeleitet oder frei wählbar
-- Größe, Position (auch per Drag & Drop), Rotation, Spiegeln, Deckkraft, Tiefe, Linienstärke
-- **Export**: PNG (16–1024 px), SVG, ICO (Windows), ICNS (macOS) oder alles als ZIP inkl. Installationsanleitung
-- **Speichern im Browser** (IndexedDB) und später weiterbearbeiten, Projekte als Datei exportieren/importieren
-- Rückgängig/Wiederholen (Strg+Z / Strg+Umschalt+Z), Hell-/Dunkelmodus
+- **5 folder templates** in the style of Adwaita (GNOME), Breeze (KDE), macOS, Windows 11 and Minimal – freely colorable
+- **Custom templates**: upload your own (SVG, PNG, JPEG, WebP) and define the icon area with the mouse
+- **200 icons**: 100 × Font Awesome Free, 100 × Lucide, with search (German/English keywords)
+- **Custom icons**: upload SVG, PNG, JPEG or ICO
+- **Effects**: stamped (like GNOME), raised, flat or original colors; color derived automatically from the folder or picked freely
+- Size, position (also via drag & drop), rotation, flipping, opacity, depth, stroke width
+- **Export**: PNG (16–1024 px), SVG, ICO (Windows), ICNS (macOS) or everything as a ZIP including install instructions
+- **Save in the browser** (IndexedDB) to keep editing later; export/import projects as files
+- Undo/redo (Ctrl+Z / Ctrl+Shift+Z), light and dark mode
 
 ## How-to
 
-### 1. Ordner wählen
+### 1. Choose a folder
 
-Wähle eine Vorlage und eine Farbe – oder lade eine eigene Ordner-Grafik hoch. Bei eigenen Vorlagen erscheint in der Vorschau ein pinker Rahmen: Verschiebe ihn dorthin, wo das Icon sitzen soll, und ziehe an der Ecke, um ihn zu skalieren.
+Pick a template and a color – or upload your own folder graphic. For custom templates a pink frame appears in the preview: move it to where the icon should go and drag its corner to resize it.
 
-![Schritt 1: Ordner-Vorlage wählen](docs/screenshots/1-ordner.png)
+![Step 1: choose a folder template](docs/screenshots/1-ordner.png)
 
-### 2. Icon wählen und anpassen
+### 2. Choose and customize an icon
 
-Wähle im Tab **Font Awesome** oder **Lucide** ein Icon (die Suche versteht z. B. „musik“, „code“, „spiele“) oder lade im Tab **Eigenes** eine Datei hoch. Unter **Anpassen** stellst du Effekt, Farbe, Größe, Position und Rotation ein. Das Icon lässt sich auch direkt in der Vorschau verschieben.
+Pick an icon in the **Font Awesome** or **Lucide** tab (search for e.g. "music", "code", "games") or upload a file in the **Eigenes** (custom) tab. Under **Anpassen** (customize) you set the effect, color, size, position and rotation. You can also drag the icon around directly in the preview.
 
-Rechts unten siehst du live, wie das Icon in 16–64 px und in einem hellen/dunklen Dateimanager wirkt.
+The bottom right shows a live preview at 16–64 px and inside a light/dark file manager.
 
-![Dunkelmodus mit macOS-Vorlage und erhabenem Icon](docs/screenshots/4-dark.png)
+![Dark mode with macOS template and raised icon](docs/screenshots/4-dark.png)
 
-### 3. Exportieren oder speichern
+### 3. Export or save
 
-Gib dem Icon einen Namen und lade das passende Format herunter – oder alles als ZIP. Mit **Im Browser speichern** landet das Projekt unter **Meine Icons** und kann jederzeit weiterbearbeitet werden.
+Give the icon a name and download the format you need – or everything as a ZIP. **Im Browser speichern** (save in browser) stores the project under **Meine Icons** (my icons) so you can continue editing it any time.
 
-![Schritt 3: Export](docs/screenshots/3-export.png)
+![Step 3: export](docs/screenshots/3-export.png)
 
-### 4. Icon im Dateimanager setzen
+### 4. Apply the icon in your file manager
 
-| Dateimanager | Datei | So geht's |
+| File manager | File | How |
 | --- | --- | --- |
-| **GNOME Files / Nemo / Caja** | `.svg` oder `.png` | Rechtsklick → Eigenschaften → auf das Icon klicken (Nemo/Caja) oder per Terminal:<br>`gio set "/pfad/zum/Ordner" metadata::custom-icon "file:///pfad/zum/icon.svg"` |
-| **KDE Dolphin** | `.svg` oder `.png` | Rechtsklick → Eigenschaften → auf das Icon klicken → Datei wählen |
-| **Windows Explorer** | `.ico` | Rechtsklick → Eigenschaften → Anpassen → „Anderes Symbol…“ |
-| **macOS Finder** | `.icns` oder `.png` | Icon in Vorschau öffnen → ⌘A, ⌘C → Ordner auswählen → ⌘I → oben links aufs Icon klicken → ⌘V |
+| **GNOME Files / Nemo / Caja** | `.svg` or `.png` | Right-click → Properties → click the icon (Nemo/Caja), or via terminal:<br>`gio set "/path/to/folder" metadata::custom-icon "file:///path/to/icon.svg"` |
+| **KDE Dolphin** | `.svg` or `.png` | Right-click → Properties → click the icon → choose file |
+| **Windows Explorer** | `.ico` | Right-click → Properties → Customize → "Change Icon…" |
+| **macOS Finder** | `.icns` or `.png` | Open the icon in Preview → ⌘A, ⌘C → select the folder → ⌘I → click the small icon top left → ⌘V |
 
-Tipp: Leg die Icons an einen festen Ort (z. B. `~/.local/share/icons/custom/`), da der Dateimanager nur auf die Datei verweist. Die gleiche Anleitung steckt auch als `INSTALL.md` im ZIP-Export.
+Tip: keep your icons in a fixed location (e.g. `~/.local/share/icons/custom/`), since the file manager only references the file. The same instructions are included as `INSTALL.md` in the ZIP export.
 
-## Entwicklung
+## Development
 
-Benötigt [Bun](https://bun.sh) (oder Node + npm).
+Requires [Bun](https://bun.sh) (or Node + npm).
 
 ```sh
 bun install
-bun dev          # Dev-Server auf http://localhost:5173
-bun run test     # Unit-Tests (ICO/ICNS-Encoder)
-bun run build    # statischer Build nach dist/
+bun dev          # dev server at http://localhost:5173
+bun run test     # unit tests (ICO/ICNS encoders)
+bun run build    # static build into dist/
 ```
 
-`bun run gen:icons` erzeugt `src/icons/sources.ts` (explizite Imports, damit nur die 2 × 100 Icons im Bundle landen) aus `src/icons/catalog.ts` sowie das Favicon neu.
+`bun run gen:icons` regenerates `src/icons/sources.ts` (explicit imports so only the 2 × 100 icons end up in the bundle) from `src/icons/catalog.ts`, as well as the favicon.
 
-### Architektur
+### Architecture
 
 - **Vue 3 + Vite + TypeScript**, Tailwind CSS 4, shadcn-vue, Pinia
-- `src/render/renderSvg.ts` – reine Funktion Projekt → SVG. Vorschau und alle Exporte nutzen dieselbe Ausgabe (WYSIWYG).
-- `src/templates/` – eigene, parametrisierte Ordner-Zeichnungen (keine kopierten Theme-Assets)
-- `src/export/` – Rasterisierung per Canvas, eigene ICO-/ICNS-Encoder, ZIP via fflate
-- `src/lib/upload.ts` – SVG-Uploads werden mit DOMPurify bereinigt, Rastergrafiken (inkl. `.ico`) als PNG normalisiert
-- `src/lib/storage.ts` – Projekte und Uploads in IndexedDB
+- `src/render/renderSvg.ts` – pure function project → SVG. The preview and all exports use the same output (WYSIWYG).
+- `src/templates/` – original, parameterized folder drawings (no copied theme assets)
+- `src/export/` – rasterization via canvas, custom ICO/ICNS encoders, ZIP via fflate
+- `src/lib/upload.ts` – SVG uploads are sanitized with DOMPurify, raster images (incl. `.ico`) normalized to PNG
+- `src/lib/storage.ts` – projects and uploads in IndexedDB
 
 ### Deployment
 
-Jeder Push auf `main` wird per GitHub Actions (`.github/workflows/deploy.yml`) getestet, gebaut und auf GitHub Pages veröffentlicht. Der Build nutzt relative Pfade (`base: './'`) und läuft daher unter jedem Unterpfad.
+Every push to `main` is tested, built and published to GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`). The build uses relative paths (`base: './'`), so it works under any sub-path.
 
-## Lizenzen
+## Licenses
 
 Icons: [Font Awesome Free](https://fontawesome.com/license/free) (CC BY 4.0) · [Lucide](https://lucide.dev/license) (ISC)
