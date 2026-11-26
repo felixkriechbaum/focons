@@ -1,19 +1,12 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { Download, FolderOpen, Trash2, Upload } from '@lucide/vue'
+import { Download, Trash2, Upload } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { fileBase } from '@/export/bundle'
+import { fileBase, renderThumbnail } from '@/export/bundle'
 import { downloadBlob } from '@/export/rasterize'
-import {
-  collectGarbage,
-  deleteProject,
-  listProjects,
-  loadAssets,
-  saveProject,
-  type ProjectFile,
-  type SavedProject,
-} from '@/lib/storage'
+import { dateLocale, t } from '@/i18n'
+import { collectGarbage, deleteProject, listProjects, loadAssets, saveProject, type ProjectFile, type SavedProject } from '@/lib/storage'
 import { newId } from '@/lib/upload'
 import { useProjectStore } from '@/stores/project'
 import { useUiStore } from '@/stores/ui'
@@ -36,7 +29,7 @@ async function open(s: SavedProject) {
 }
 
 async function remove(s: SavedProject) {
-  if (!confirm(`„${s.project.name}“ löschen?`)) return
+  if (!confirm(t('gallery.confirmDelete', { name: s.project.name }))) return
   await deleteProject(s.project.id)
   await collectGarbage(store.usedAssets.map((a) => a.id))
   await refresh()
@@ -62,53 +55,48 @@ async function importFile(e: Event) {
   error.value = null
   try {
     const data = JSON.parse(await f.text()) as ProjectFile
-    if (data?.focons !== 1 || !data.project?.template) throw new Error('Keine gültige focons-Datei')
+    if (data?.focons !== 1 || !data.project?.template) throw new Error('invalid')
     const project = { ...data.project, id: newId(), updatedAt: Date.now() }
+    const assets = Object.fromEntries((data.assets ?? []).map((a) => [a.id, a]))
     for (const a of data.assets ?? []) store.addAsset(a)
-    await saveProject({ project, thumbnail: '' }, data.assets ?? [])
+    await saveProject({ project, thumbnail: await renderThumbnail(project, assets) }, data.assets ?? [])
     await refresh()
-  } catch (err) {
-    error.value = (err as Error).message
+  } catch {
+    error.value = t('gallery.importError')
   }
 }
 
-const fmt = (t: number) => new Date(t).toLocaleString('de-AT', { dateStyle: 'medium', timeStyle: 'short' })
+const fmt = (ts: number) => new Date(ts).toLocaleDateString(dateLocale.value, { day: 'numeric', month: 'short', year: 'numeric' })
 </script>
 
 <template>
   <Dialog v-model:open="ui.galleryOpen">
     <DialogContent class="max-h-[85vh] overflow-y-auto sm:max-w-3xl">
       <DialogHeader>
-        <DialogTitle>Meine Icons</DialogTitle>
-        <DialogDescription>Lokal in diesem Browser gespeicherte Projekte.</DialogDescription>
+        <DialogTitle>{{ t('gallery.title') }}</DialogTitle>
+        <DialogDescription>{{ t('gallery.description') }}</DialogDescription>
       </DialogHeader>
 
-      <div class="flex flex-wrap gap-2">
-        <Button variant="outline" size="sm" @click="fileInput?.click()"><Upload /> Projektdatei importieren</Button>
+      <div>
+        <Button variant="outline" size="sm" @click="fileInput?.click()"><Upload /> {{ t('gallery.import') }}</Button>
         <input ref="fileInput" type="file" accept=".json,application/json" class="hidden" @change="importFile" />
       </div>
-      <p v-if="error" class="text-sm text-destructive">{{ error }}</p>
+      <p v-if="error" role="alert" class="text-sm text-destructive">{{ error }}</p>
 
-      <div v-if="!items.length" class="rounded-xl border border-dashed py-12 text-center text-sm text-muted-foreground">
-        Noch nichts gespeichert. In Schritt 3 „Im Browser speichern“ wählen.
-      </div>
-      <div v-else class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-        <div v-for="s in items" :key="s.project.id" class="group flex flex-col overflow-hidden rounded-xl border bg-card">
-          <button type="button" class="checker grid aspect-square place-items-center p-4" @click="open(s)">
+      <p v-if="!items.length" class="py-10 text-center text-sm text-muted-foreground">{{ t('gallery.empty') }}</p>
+      <ul v-else class="grid grid-cols-2 gap-x-2 gap-y-5 sm:grid-cols-4">
+        <li v-for="s in items" :key="s.project.id" class="group grid justify-items-center gap-1">
+          <button type="button" class="grid size-28 place-items-center rounded-lg p-2 hover:bg-accent" :title="t('gallery.open')" @click="open(s)">
             <img v-if="s.thumbnail" :src="s.thumbnail" :alt="s.project.name" class="size-full object-contain" />
-            <FolderOpen v-else class="size-10 text-muted-foreground" />
           </button>
-          <div class="grid gap-0.5 border-t px-2.5 py-2">
-            <span class="truncate text-sm font-medium">{{ s.project.name }}</span>
-            <span class="text-[11px] text-muted-foreground">{{ fmt(s.project.updatedAt) }}</span>
+          <span class="max-w-full truncate px-1 text-center text-sm">{{ s.project.name }}</span>
+          <span class="text-xs text-muted-foreground">{{ fmt(s.project.updatedAt) }}</span>
+          <div class="flex opacity-70 group-hover:opacity-100 focus-within:opacity-100">
+            <Button variant="ghost" size="icon-sm" :title="t('gallery.export')" :aria-label="t('gallery.export')" @click="exportFile(s)"><Download /></Button>
+            <Button variant="ghost" size="icon-sm" class="text-destructive" :title="t('gallery.delete')" :aria-label="t('gallery.delete')" @click="remove(s)"><Trash2 /></Button>
           </div>
-          <div class="flex border-t">
-            <Button variant="ghost" size="sm" class="flex-1 rounded-none" @click="open(s)">Öffnen</Button>
-            <Button variant="ghost" size="icon-sm" class="rounded-none" title="Als Datei exportieren" @click="exportFile(s)"><Download /></Button>
-            <Button variant="ghost" size="icon-sm" class="rounded-none text-destructive" title="Löschen" @click="remove(s)"><Trash2 /></Button>
-          </div>
-        </div>
-      </div>
+        </li>
+      </ul>
     </DialogContent>
   </Dialog>
 </template>

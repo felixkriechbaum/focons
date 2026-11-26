@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { RotateCcw, SquareDashed } from '@lucide/vue'
 import ColorRow from '@/components/ColorRow.vue'
 import DropZone from '@/components/DropZone.vue'
+import Section from '@/components/Section.vue'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
+import { t, type MessageKey } from '@/i18n'
 import { TEMPLATE_ACCEPT } from '@/lib/upload'
 import { cn } from '@/lib/utils'
 import { renderSvg } from '@/render/renderSvg'
@@ -23,68 +24,69 @@ const activeUpload = computed(() => (p.value.template.kind === 'upload' ? p.valu
 
 const cards = computed(() => {
   const custom = activeBuiltin.value && p.value.templateColor !== getTemplate(activeBuiltin.value).defaultColor
-  return TEMPLATES.map((t) => {
+  return TEMPLATES.map((tpl) => {
     const proj: IconProject = {
       ...p.value,
-      template: { kind: 'builtin', id: t.id },
-      templateColor: custom ? p.value.templateColor : t.defaultColor,
-      iconArea: t.iconArea,
+      template: { kind: 'builtin', id: tpl.id },
+      templateColor: custom ? p.value.templateColor : tpl.defaultColor,
+      iconArea: tpl.iconArea,
       style: { ...p.value.style, offsetX: 0, offsetY: 0 },
     }
-    return { t, svg: renderSvg(proj, store.assets, { size: 96, idPrefix: `tpl-${t.id}` }) }
+    return {
+      tpl,
+      name: t(`tpl.${tpl.id}` as MessageKey),
+      hint: tpl.hint || t('tpl.anywhere'),
+      svg: renderSvg(proj, store.assets, { size: 96, idPrefix: `tpl-${tpl.id}` }),
+    }
   })
 })
 
-const uploads = computed(() =>
-  [...new Set(store.recentUploads.templates)].map((id) => store.assets[id]).filter(Boolean),
-)
+const uploads = computed(() => [...new Set(store.recentUploads.templates)].map((id) => store.assets[id]).filter(Boolean))
 
 async function onFile(f: File) {
   error.value = null
   try {
     await store.uploadTemplate(f)
     ui.editArea = true
-  } catch (e) {
-    error.value = (e as Error).message
+  } catch {
+    error.value = t('error.upload')
   }
 }
 </script>
 
 <template>
-  <div class="grid gap-6">
-    <section class="grid gap-3">
-      <h3 class="text-sm font-semibold">Vorlage</h3>
-      <div class="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-3 xl:grid-cols-5">
+  <div class="grid grid-cols-[minmax(0,1fr)] gap-8">
+    <Section :title="t('folder.style')">
+      <div class="grid grid-cols-3 gap-x-1 gap-y-3 sm:grid-cols-5 lg:grid-cols-3">
         <button
           v-for="c in cards"
-          :key="c.t.id"
+          :key="c.tpl.id"
           type="button"
+          :aria-pressed="activeBuiltin === c.tpl.id"
           :class="cn(
-            'flex flex-col items-center gap-1 rounded-xl border p-2 text-center transition-colors',
-            activeBuiltin === c.t.id ? 'border-primary bg-primary/5 ring-1 ring-primary' : 'hover:bg-accent',
+            'group flex flex-col items-center gap-1.5 rounded-lg px-1 pt-2 pb-2.5 text-center',
+            activeBuiltin === c.tpl.id ? 'bg-accent' : 'hover:bg-accent/60',
           )"
-          @click="store.setBuiltinTemplate(c.t.id)"
+          @click="store.setBuiltinTemplate(c.tpl.id)"
         >
           <div class="size-16 [&>svg]:size-full" v-html="c.svg" />
-          <span class="text-xs font-medium">{{ c.t.name }}</span>
-          <span class="text-[10px] leading-tight text-muted-foreground">{{ c.t.hint }}</span>
+          <span
+            :class="cn(
+              'rounded px-1.5 text-[13px] leading-5',
+              activeBuiltin === c.tpl.id ? 'bg-folder font-medium text-folder-ink' : '',
+            )"
+          >{{ c.name }}</span>
+          <span class="text-[11px] leading-tight text-muted-foreground">{{ c.hint }}</span>
         </button>
       </div>
-    </section>
+    </Section>
 
-    <section v-if="activeBuiltin" class="grid gap-3">
-      <h3 class="text-sm font-semibold">Ordnerfarbe</h3>
+    <Section v-if="activeBuiltin" :title="t('folder.color')">
       <ColorRow v-model="store.project.templateColor" />
-    </section>
+    </Section>
 
-    <section class="grid gap-3">
-      <h3 class="text-sm font-semibold">Eigene Vorlage</h3>
-      <DropZone
-        :accept="TEMPLATE_ACCEPT"
-        title="Ordner-Vorlage hochladen"
-        hint="SVG, PNG, JPEG oder WebP – ideal quadratisch mit transparentem Hintergrund"
-        @file="onFile"
-      />
+    <Section :title="t('folder.own')" :hint="t('folder.ownHint')">
+      <DropZone :accept="TEMPLATE_ACCEPT" :title="t('folder.upload')" :hint="t('folder.uploadFormats')" @file="onFile" />
       <p v-if="error" class="text-sm text-destructive">{{ error }}</p>
       <div v-if="uploads.length" class="flex flex-wrap gap-2">
         <button
@@ -92,28 +94,20 @@ async function onFile(f: File) {
           :key="a.id"
           type="button"
           :title="a.name"
-          :class="cn('checker size-16 rounded-lg border p-1', activeUpload === a.id ? 'ring-2 ring-primary' : 'hover:border-primary/50')"
+          :aria-pressed="activeUpload === a.id"
+          :class="cn('checker size-16 rounded-lg p-1', activeUpload === a.id ? 'ring-2 ring-folder' : 'ring-1 ring-border hover:ring-foreground/30')"
           @click="store.useUploadedTemplate(a.id)"
         >
           <img :src="a.dataUrl" :alt="a.name" class="size-full object-contain" />
         </button>
       </div>
-    </section>
+    </Section>
 
-    <section class="grid gap-3 rounded-xl border bg-card p-4">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <SquareDashed class="size-4 shrink-0 text-pink-500" />
-          <div>
-            <div class="text-sm font-medium">Icon-Bereich bearbeiten</div>
-            <div class="text-xs text-muted-foreground">In der Vorschau verschieben oder an der Ecke skalieren.</div>
-          </div>
-        </div>
-        <Switch v-model="ui.editArea" />
-      </div>
-      <Button variant="ghost" size="sm" class="justify-self-start" @click="store.resetArea()">
-        <RotateCcw /> Bereich zurücksetzen
-      </Button>
-    </section>
+    <Section :title="t('area.title')" :hint="t('area.hint')">
+      <template #action>
+        <Switch v-model="ui.editArea" :aria-label="t('area.title')" />
+      </template>
+      <Button variant="outline" size="sm" class="justify-self-start" @click="store.resetArea()">{{ t('area.reset') }}</Button>
+    </Section>
   </div>
 </template>

@@ -6,7 +6,7 @@ Pick a folder template, "stamp" an icon onto it, export. Works with GNOME Files 
 
 👉 **Live:** https://felixkriechbaum.github.io/focons/
 
-> The app UI is currently in German.
+🌍 **Available in English, German and Spanish.** The app picks your browser language automatically; switch any time with EN / DE / ES in the top bar.
 
 ![Step 2: choose and customize an icon](docs/screenshots/2-icon.png)
 
@@ -14,33 +14,36 @@ Pick a folder template, "stamp" an icon onto it, export. Works with GNOME Files 
 
 - **5 folder templates** in the style of Adwaita (GNOME), Breeze (KDE), macOS, Windows 11 and Minimal – freely colorable
 - **Custom templates**: upload your own (SVG, PNG, JPEG, WebP) and define the icon area with the mouse
-- **200 icons**: 100 × Font Awesome Free, 100 × Lucide, with search (German/English keywords)
+- **200 icons**: 100 × Font Awesome Free, 100 × Lucide, searchable in English, German and Spanish
 - **Custom icons**: upload SVG, PNG, JPEG or ICO
 - **Effects**: stamped (like GNOME), raised, flat or original colors; color derived automatically from the folder or picked freely
 - Size, position (also via drag & drop), rotation, flipping, opacity, depth, stroke width
 - **Export**: PNG (16–1024 px), SVG, ICO (Windows), ICNS (macOS) or everything as a ZIP including install instructions
 - **Save in the browser** (IndexedDB) to keep editing later; export/import projects as files
-- Undo/redo (Ctrl+Z / Ctrl+Shift+Z), light and dark mode
+- The interface takes on the color of the folder you are building
+- Undo/redo (Ctrl+Z / Ctrl+Shift+Z), light and dark mode, three languages (EN / DE / ES)
 
 ## How-to
 
 ### 1. Choose a folder
 
-Pick a template and a color – or upload your own folder graphic. For custom templates a pink frame appears in the preview: move it to where the icon should go and drag its corner to resize it.
+Pick a style and a color – or upload your own folder graphic. For custom folders a pink frame appears in the preview: move it to where the icon should go and drag its corner to resize it.
+
+The name under the folder is editable – click it to rename your folder. It is also used as the file name when you export.
 
 ![Step 1: choose a folder template](docs/screenshots/1-ordner.png)
 
 ### 2. Choose and customize an icon
 
-Pick an icon in the **Font Awesome** or **Lucide** tab (search for e.g. "music", "code", "games") or upload a file in the **Eigenes** (custom) tab. Under **Anpassen** (customize) you set the effect, color, size, position and rotation. You can also drag the icon around directly in the preview.
+Pick an icon in the **Font Awesome** or **Lucide** tab (search for e.g. "music", "code", "games") or upload a file in the **Upload** tab. Then set the effect, icon color, size, position and rotation. You can also drag the icon around directly in the preview.
 
-The bottom right shows a live preview at 16–64 px and inside a light/dark file manager.
+The strip below the preview shows the icon at its real sizes (16–64 px) on a light and a dark background.
 
-![Dark mode with macOS template and raised icon](docs/screenshots/4-dark.png)
+![Dark mode with macOS style and a raised icon](docs/screenshots/4-dark.png)
 
 ### 3. Export or save
 
-Give the icon a name and download the format you need – or everything as a ZIP. **Im Browser speichern** (save in browser) stores the project under **Meine Icons** (my icons) so you can continue editing it any time.
+Download the format you need – or everything as a ZIP. **Save in browser** stores the project under **My icons** so you can continue editing it any time.
 
 ![Step 3: export](docs/screenshots/3-export.png)
 
@@ -70,7 +73,8 @@ bun run build    # static build into dist/
 
 ### Architecture
 
-- **Vue 3 + Vite + TypeScript**, Tailwind CSS 4, shadcn-vue, Pinia
+- **Vue 3 + Vite + TypeScript**, Tailwind CSS 4, shadcn-vue, Pinia, Schibsted Grotesk (self-hosted)
+- `src/i18n/` – translations (`en.ts` is the source of truth; `de.ts` and `es.ts` are type-checked against it)
 - `src/render/renderSvg.ts` – pure function project → SVG. The preview and all exports use the same output (WYSIWYG).
 - `src/templates/` – original, parameterized folder drawings (no copied theme assets)
 - `src/export/` – rasterization via canvas, custom ICO/ICNS encoders, ZIP via fflate
@@ -80,6 +84,10 @@ bun run build    # static build into dist/
 ### Deployment
 
 Every push to `main` is tested, built and published to GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`). The build uses relative paths (`base: './'`), so it works under any sub-path.
+
+### Adding a language
+
+Copy `src/i18n/en.ts` to a new file, translate the values, register it in `src/i18n/index.ts` and add search keywords to `src/icons/catalog.ts`.
 
 ## Licenses
 

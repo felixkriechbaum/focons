@@ -17,11 +17,11 @@ const shown = computed(() => (props.format ? props.format(model.value) : `${Math
 </script>
 
 <template>
-  <div class="grid gap-2">
-    <div class="flex items-center justify-between text-sm">
-      <span class="text-muted-foreground">{{ label }}</span>
-      <span class="font-mono text-xs tabular-nums">{{ shown }}</span>
+  <div class="grid gap-2.5">
+    <div class="flex items-baseline justify-between text-[13px]">
+      <span>{{ label }}</span>
+      <span class="text-muted-foreground tabular-nums">{{ shown }}</span>
     </div>
-    <Slider v-model="arr" :min="min" :max="max" :step="step" />
+    <Slider v-model="arr" :min="min" :max="max" :step="step" :aria-label="label" />
   </div>
 </template>

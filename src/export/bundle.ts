@@ -70,3 +70,13 @@ export async function buildZip(project: IconProject, assets: AssetMap, opts: Bun
   files[`${base}/INSTALL.md`] = strToU8(installGuide(base))
   return zipSync(files, { level: 6 })
 }
+
+/** 128px PNG data URL for the "My icons" gallery. */
+export async function renderThumbnail(project: IconProject, assets: AssetMap): Promise<string> {
+  const png = await renderPng(project, assets, 128)
+  return new Promise<string>((res) => {
+    const r = new FileReader()
+    r.onload = () => res(r.result as string)
+    r.readAsDataURL(new Blob([png as BlobPart], { type: 'image/png' }))
+  })
+}

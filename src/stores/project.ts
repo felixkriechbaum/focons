@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { loadAssets, loadDraft, saveDraft, saveProject, type SavedProject } from '@/lib/storage'
 import { newId, readUpload, sampleColor } from '@/lib/upload'
+import { t as translate } from '@/i18n'
 import { DEFAULT_UPLOAD_AREA, getTemplate } from '@/templates'
 import type { Asset, AssetMap, IconProject, IconStyle, Rect } from '@/types'
 
@@ -26,7 +27,7 @@ export function createProject(): IconProject {
   const now = Date.now()
   return {
     id: newId(),
-    name: 'Mein Ordner',
+    name: translate('project.defaultName'),
     createdAt: now,
     updatedAt: now,
     template: { kind: 'builtin', id: t.id },
@@ -152,10 +153,10 @@ export const useProjectStore = defineStore('project', () => {
     await saveProject({ project: snapshot, thumbnail }, JSON.parse(JSON.stringify(usedAssets.value)))
   }
 
-  function saveAsCopy() {
+  function saveAsCopy(suffix: string) {
     const p = project.value
     p.id = newId()
-    p.name = `${p.name} (Kopie)`
+    p.name = `${p.name} (${suffix})`
     p.createdAt = Date.now()
   }
 

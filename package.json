@@ -11,6 +11,7 @@
     "gen:icons": "bun scripts/gen-icons.ts && bun scripts/gen-favicon.ts"
   },
   "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.3.0",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@lucide/vue": "^1.81.0",
     "@tailwindcss/vite": "^4.3.5",

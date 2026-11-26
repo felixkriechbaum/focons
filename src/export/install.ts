@@ -1,67 +1,59 @@
+import { t } from '@/i18n'
+
 export interface InstallStep {
   id: string
+  /** short name for tabs */
+  tab: string
   title: string
-  apps: string
   file: string
   steps: string[]
   code?: string
 }
 
+/** How to apply the icon in each file manager, in the current UI language. */
 export function installSteps(base: string): InstallStep[] {
   return [
     {
       id: 'gnome',
-      title: 'GNOME Files / Nemo / Caja',
-      apps: 'Linux (GVfs-Metadaten)',
-      file: `${base}.svg oder ${base}-256.png`,
-      steps: [
-        'Icon an einen festen Ort legen, z. B. ~/.local/share/icons/custom/.',
-        'Ordner → Rechtsklick → Eigenschaften → auf das Icon klicken und Datei wählen (Nemo/Caja), oder per Terminal:',
-      ],
-      code: `gio set "/pfad/zum/Ordner" metadata::custom-icon "file://$HOME/.local/share/icons/custom/${base}.svg"\n# zurücksetzen:\ngio set -t unset "/pfad/zum/Ordner" metadata::custom-icon`,
+      tab: 'GNOME',
+      title: 'GNOME Files, Nemo, Caja',
+      file: `${base}.svg / ${base}-256.png`,
+      steps: [t('install.keepFile'), t('install.gnome')],
+      code: `gio set "/path/to/folder" metadata::custom-icon "file://$HOME/.local/share/icons/custom/${base}.svg"\n# ${t('install.reset')}\ngio set -t unset "/path/to/folder" metadata::custom-icon`,
     },
     {
       id: 'dolphin',
+      tab: 'Dolphin',
       title: 'KDE Dolphin',
-      apps: 'Linux (KDE Plasma)',
-      file: `${base}.svg oder ${base}-256.png`,
-      steps: [
-        'Ordner → Rechtsklick → Eigenschaften → auf das Icon klicken → „Durchsuchen…“ und Datei wählen.',
-        'Alternativ eine .directory-Datei im Ordner anlegen:',
-      ],
+      file: `${base}.svg / ${base}-256.png`,
+      steps: [t('install.keepFile'), t('install.dolphin'), t('install.dolphinAlt')],
       code: `[Desktop Entry]\nIcon=/home/<user>/.local/share/icons/custom/${base}.svg`,
     },
     {
       id: 'windows',
+      tab: 'Windows',
       title: 'Windows Explorer',
-      apps: 'Windows 10/11',
       file: `${base}.ico`,
-      steps: [
-        'Ordner → Rechtsklick → Eigenschaften → Anpassen → „Anderes Symbol…“ → .ico wählen.',
-        'Oder desktop.ini im Ordner (danach Ordner mit „attrib +r Ordner“ als Systemordner markieren):',
-      ],
+      steps: [t('install.windows'), t('install.windowsAlt')],
       code: `[.ShellClassInfo]\nIconResource=C:\\Icons\\${base}.ico,0`,
     },
     {
       id: 'macos',
+      tab: 'macOS',
       title: 'macOS Finder',
-      apps: 'macOS',
-      file: `${base}.icns oder ${base}-1024.png`,
-      steps: [
-        'Icon-Datei in Vorschau öffnen → ⌘A → ⌘C.',
-        'Ordner auswählen → ⌘I (Informationen) → oben links auf das kleine Ordner-Icon klicken → ⌘V.',
-      ],
+      file: `${base}.icns / ${base}-1024.png`,
+      steps: [t('install.mac1'), t('install.mac2')],
     },
   ]
 }
 
 export function installGuide(base: string): string {
   return (
-    `# Ordner-Icon installieren\n\nErstellt mit focons.\n\n` +
+    `# ${t('install.heading')}\n\n${t('install.madeWith')}\n\n` +
     installSteps(base)
       .map(
         (s) =>
-          `## ${s.title}\n_${s.apps} · Datei: ${s.file}_\n\n${s.steps.map((x, i) => `${i + 1}. ${x}`).join('\n')}\n` +
+          `## ${s.title}\n\n${t('install.file')}: \`${s.file}\`\n\n${s.steps.map((x, i) => `${i + 1}. ${x}`).join('\n')}\n` +
           (s.code ? `\n\`\`\`\n${s.code}\n\`\`\`\n` : ''),
       )
       .join('\n')

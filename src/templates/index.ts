@@ -12,7 +12,7 @@ export interface TemplateRender {
 
 export interface FolderTemplate {
   id: string
-  name: string
+  /** file managers this style resembles (proper names, not translated) */
   hint: string
   defaultColor: string
   iconArea: Rect
@@ -20,20 +20,20 @@ export interface FolderTemplate {
   render: (accent: string, id: (name: string) => string) => TemplateRender
 }
 
-export const COLOR_PRESETS: { name: string; value: string }[] = [
-  { name: 'Blau', value: '#3584e4' },
-  { name: 'Himmel', value: '#5fb0ee' },
-  { name: 'Türkis', value: '#2190a4' },
-  { name: 'Grün', value: '#3a944a' },
-  { name: 'Gelb', value: '#f6bf2e' },
-  { name: 'Orange', value: '#ed7a2a' },
-  { name: 'Rot', value: '#e62d42' },
-  { name: 'Pink', value: '#d56199' },
-  { name: 'Lila', value: '#9141ac' },
-  { name: 'Schiefer', value: '#6f8396' },
-  { name: 'Braun', value: '#986a44' },
-  { name: 'Grau', value: '#77767b' },
-  { name: 'Dunkel', value: '#3d3846' },
+export const COLOR_PRESETS: { id: string; value: string }[] = [
+  { id: 'blue', value: '#3584e4' },
+  { id: 'sky', value: '#5fb0ee' },
+  { id: 'teal', value: '#2190a4' },
+  { id: 'green', value: '#3a944a' },
+  { id: 'yellow', value: '#f6bf2e' },
+  { id: 'orange', value: '#ed7a2a' },
+  { id: 'red', value: '#e62d42' },
+  { id: 'pink', value: '#d56199' },
+  { id: 'purple', value: '#9141ac' },
+  { id: 'slate', value: '#6f8396' },
+  { id: 'brown', value: '#986a44' },
+  { id: 'gray', value: '#77767b' },
+  { id: 'dark', value: '#3d3846' },
 ]
 
 /**
@@ -43,7 +43,6 @@ export const COLOR_PRESETS: { name: string; value: string }[] = [
  */
 const adwaita: FolderTemplate = {
   id: 'adwaita',
-  name: 'Adwaita-Stil',
   hint: 'GNOME Files, Nemo, Caja',
   defaultColor: '#3584e4',
   iconArea: { x: 0.213, y: 0.318, w: 0.575, h: 0.575 },
@@ -65,7 +64,6 @@ const adwaita: FolderTemplate = {
 /** KDE / Breeze inspired: flat accent front, darker back, paper sheet peeking out. */
 const breeze: FolderTemplate = {
   id: 'breeze',
-  name: 'Breeze-Stil',
   hint: 'KDE Dolphin',
   defaultColor: '#3daee9',
   iconArea: { x: 0.26, y: 0.34, w: 0.48, h: 0.48 },
@@ -87,7 +85,6 @@ const breeze: FolderTemplate = {
 /** macOS (Big Sur+) inspired: soft blue gradient front with a light rim. */
 const macos: FolderTemplate = {
   id: 'macos',
-  name: 'macOS-Stil',
   hint: 'Finder',
   defaultColor: '#5fb0ee',
   iconArea: { x: 0.26, y: 0.34, w: 0.48, h: 0.48 },
@@ -113,7 +110,6 @@ const macos: FolderTemplate = {
 /** Windows 11 inspired: yellow folder with paper and gradient front. */
 const win11: FolderTemplate = {
   id: 'win11',
-  name: 'Windows-Stil',
   hint: 'Windows Explorer',
   defaultColor: '#f6bf2e',
   iconArea: { x: 0.27, y: 0.37, w: 0.46, h: 0.46 },
@@ -138,8 +134,7 @@ const win11: FolderTemplate = {
 /** Minimal, very round single-tone folder. */
 const minimal: FolderTemplate = {
   id: 'minimal',
-  name: 'Minimal',
-  hint: 'Universell',
+  hint: '',
   defaultColor: '#9141ac',
   iconArea: { x: 0.25, y: 0.33, w: 0.5, h: 0.5 },
   render(accent) {
